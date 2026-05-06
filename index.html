@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet Dashboard - Kopi Hitam</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f0f0f; color: #0f0; padding: 20px; }
+        h1 { color: #0f0; }
+        .card { background: #111; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>=== WALLET DASHBOARD - Kopi Hitam ===</h1>
+    <div class="card">
+        <strong>Total Saldo :</strong> <span id="total">0</span>
+    </div>
+
+    <h2>=== STATUS PER TESTNET ===</h2>
+    <div id="status"></div>
+
+    <script>
+        let walletSaya = {
+            nama: "Kopi Hitam",
+            testnetList: ["DAC Chain", "Sepolia", "Monad", "Pudgy World"],
+            saldoPerTestnet: [800, 1500, 2500, 300]
+        };
+
+        function cekToken(token) {
+            if (token > 2000) return "WHALE 🐳";
+            else if (token > 1000) return "KAYA 💰";
+            else return "FARMING 🌱";
+        }
+
+        // Hitung total
+        let totalSaldo = 0;
+        for (let i = 0; i < walletSaya.saldoPerTestnet.length; i++) {
+            totalSaldo += walletSaya.saldoPerTestnet[i];
+        }
+        document.getElementById("total").textContent = totalSaldo;
+
+        // Tampilkan status
+        let html = "";
+        for (let i = 0; i < walletSaya.testnetList.length; i++) {
+            html += <div class="card">${walletSaya.testnetList[i]} : ${cekToken(walletSaya.saldoPerTestnet[i])}</div>;
+        }
+        document.getElementById("status").innerHTML = html;
+
+        console.log("Dashboard Kopi Hitam sudah live!");
+    </script>
+</body>
+</html>
